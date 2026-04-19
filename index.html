@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aradhya Coaching Centre | Excellence in Education</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f9f8f5;
+    --cream: #fdf6ec;
+    --gold: #c8961e;
+    --gold-light: #e8b84b;
+    --gold-pale: #fef3d0;
+    --navy: #0f2040;
+    --navy-mid: #1a3a6e;
+    --slate: #4a5568;
+    --gray-light: #e8edf2;
+    --text: #1c2333;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-light);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 900;
+    color: var(--gold-light);
+    letter-spacing: -1px;
+  }
+
+  .logo-text {
+    display: flex; flex-direction: column; line-height: 1.15;
+  }
+
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 17px;
+    color: var(--navy);
+  }
+
+  .logo-sub {
+    font-size: 10px; font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 14px; font-weight: 500;
+    color: var(--slate);
+    transition: color 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .nav-links a:hover { color: var(--navy); }
+
+  .nav-cta {
+    background: var(--navy);
+    color: var(--white) !important;
+    padding: 9px 22px !important;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--navy-mid) !important;
+    transform: translateY(-1px);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--white);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--gold-pale) 100%);
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+
+  .hero-bg-dots {
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background-image: radial-gradient(circle, rgba(200,150,30,0.12) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 580px;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold-pale);
+    border: 1px solid rgba(200,150,30,0.3);
+    border-radius: 50px;
+    padding: 7px 16px;
+    font-size: 12px; font-weight: 600;
+    color: #a87a10;
+    letter-spacing: 0.8px; text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .badge-dot {
+    width: 7px; height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5.5vw, 62px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero p {
+    font-size: 17px; font-weight: 400;
+    line-height: 1.75;
+    color: var(--slate);
+    max-width: 480px;
+    margin-bottom: 36px;
+  }
+
+  .hero-buttons {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(15,32,64,0.25);
+  }
+
+  .btn-primary:hover {
+    background: var(--navy-mid);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(15,32,64,0.3);
+  }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--white);
+    color: var(--navy);
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--navy);
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--navy);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex; gap: 36px;
+    margin-top: 52px;
+    padding-top: 32px;
+    border-top: 1px solid var(--gray-light);
+  }
+
+  .stat { text-align: left; }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 900;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 13px; color: var(--slate);
+    margin-top: 4px; font-weight: 400;
+  }
+
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 360px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(15,32,64,0.12);
+    border: 1px solid rgba(200,150,30,0.2);
+  }
+
+  .card-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .card-avatar {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .card-title { font-weight: 700; font-size: 15px; color: var(--navy); }
+  .card-subtitle { font-size: 12px; color: var(--slate); margin-top: 2px; }
+
+  .course-list { list-style: none; }
+
+  .course-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--gray-light);
+    font-size: 13px; color: var(--text);
+  }
+
+  .course-item:last-child { border-bottom: none; }
+
+  .course-dot {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%; flex-shrink: 0;
+  }
+
+  .course-name { flex: 1; font-weight: 500; }
+  .course-badge {
+    font-size: 11px; font-weight: 600;
+    background: var(--gold-pale);
+    color: #a87a10;
+    padding: 2px 8px; border-radius: 20px;
+  }
+
+  /* SECTION SHARED */
+  section {
+    padding: 90px 5%;
+  }
+
+  .section-label {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+
+  .section-desc {
+    font-size: 16px; color: var(--slate);
+    line-height: 1.75;
+    max-width: 520px;
+  }
+
+  .text-center { text-align: center; }
+  .text-center .section-desc { margin: 0 auto; }
+
+  /* FEATURES */
+  .features {
+    background: var(--off-white);
+    border-top: 1px solid var(--gray-light);
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 52px;
+  }
+
+  .feature-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px;
+    border: 1px solid var(--gray-light);
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(15,32,64,0.1);
+    border-color: rgba(200,150,30,0.3);
+  }
+
+  .feature-card:hover::before { transform: scaleX(1); }
+
+  .feature-icon {
+    width: 52px; height: 52px;
+    background: var(--cream);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(200,150,30,0.2);
+  }
+
+  .feature-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .feature-desc {
+    font-size: 14px; color: var(--slate);
+    line-height: 1.7;
+  }
+
+  /* COURSES */
+  .courses-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 48px; gap: 20px; flex-wrap: wrap;
+  }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+  }
+
+  .course-card {
+    background: var(--white);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--gray-light);
+    transition: all 0.25s;
+    display: flex; flex-direction: column;
+  }
+
+  .course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(15,32,64,0.12);
+    border-color: rgba(200,150,30,0.35);
+  }
+
+  .course-header {
+    padding: 24px 24px 18px;
+    display: flex; align-items: center; gap: 14px;
+  }
+
+  .course-icon-wrap {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .course-meta { flex: 1; }
+
+  .course-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--navy);
+  }
+
+  .course-grade {
+    font-size: 12px; color: var(--slate);
+    font-weight: 500; margin-top: 3px;
+  }
+
+  .course-body {
+    padding: 0 24px 20px;
+    flex: 1;
+  }
+
+  .course-body p {
+    font-size: 14px; color: var(--slate);
+    line-height: 1.7; margin-bottom: 16px;
+  }
+
+  .subject-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-size: 11px; font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--gray-light);
+    color: var(--slate);
+    letter-spacing: 0.3px;
+  }
+
+  .course-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--gray-light);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .course-info {
+    font-size: 13px; color: var(--slate);
+  }
+
+  .course-link {
+    font-size: 13px; font-weight: 600;
+    color: var(--gold);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 4px;
+    transition: gap 0.2s;
+  }
+
+  .course-link:hover { gap: 8px; }
+
+  .c1 { background: #e8f4fd; }
+  .c2 { background: #fef3d0; }
+  .c3 { background: #edf7ed; }
+  .c4 { background: #fde8f4; }
+  .c5 { background: #f0e8fd; }
+  .c6 { background: #fde8e8; }
+
+  /* WHY US */
+  .why-section {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .why-section .section-label { color: var(--gold-light); }
+  .why-section .section-title { color: var(--white); }
+  .why-section .section-desc { color: rgba(255,255,255,0.65); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 52px;
+    align-items: center;
+  }
+
+  .why-list { list-style: none; }
+
+  .why-item {
+    display: flex; gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .why-item:last-child { border-bottom: none; }
+
+  .why-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 900;
+    color: var(--gold);
+    opacity: 0.4;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 36px;
+  }
+
+  .why-content h4 {
+    font-size: 16px; font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .why-content p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.65;
+  }
+
+  .why-visual {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .metric-box {
+    background: rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 22px 18px;
+    border: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+  }
+
+  .metric-box.gold-box {
+    background: rgba(200,150,30,0.15);
+    border-color: rgba(200,150,30,0.3);
+  }
+
+  .metric-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px; font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .metric-box.gold-box .metric-value { color: var(--gold-light); }
+  .metric-label { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.4; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--off-white); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 52px;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 28px;
+    border: 1px solid var(--gray-light);
+    position: relative;
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px; font-weight: 900;
+    color: var(--gold);
+    line-height: 0.5;
+    margin-bottom: 16px;
+    display: block;
+    opacity: 0.4;
+  }
+
+  .testimonial-text {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.75;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .author-name { font-weight: 700; font-size: 14px; color: var(--navy); }
+  .author-info { font-size: 12px; color: var(--slate); margin-top: 2px; }
+
+  .stars { color: var(--gold); font-size: 13px; letter-spacing: 1px; margin-bottom: 14px; }
+
+  /* ADMISSION */
+  .admission { background: var(--white); }
+
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    margin-top: 52px;
+    position: relative;
+  }
+
+  .steps-row::before {
+    content: '';
+    position: absolute; top: 32px; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    z-index: 0;
+  }
+
+  .step {
+    text-align: center;
+    padding: 0 20px;
+    position: relative; z-index: 1;
+  }
+
+  .step-num {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 900;
+    color: var(--navy);
+    margin: 0 auto 18px;
+    box-shadow: 0 4px 16px rgba(200,150,30,0.2);
+  }
+
+  .step-title {
+    font-weight: 700; font-size: 15px;
+    color: var(--navy); margin-bottom: 8px;
+  }
+
+  .step-desc { font-size: 13px; color: var(--slate); line-height: 1.6; }
+
+  /* CONTACT */
+  .contact { background: var(--navy); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    margin-top: 52px;
+    align-items: start;
+  }
+
+  .contact .section-label { color: var(--gold-light); }
+  .contact .section-title { color: var(--white); }
+
+  .contact-info-list { list-style: none; margin-top: 32px; }
+
+  .contact-info-item {
+    display: flex; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .contact-info-item:last-child { border-bottom: none; }
+
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0;
+  }
+
+  .contact-info-item strong {
+    font-size: 13px; font-weight: 700;
+    color: var(--gold-light);
+    text-transform: uppercase; letter-spacing: 0.8px;
+    display: block; margin-bottom: 3px;
+  }
+
+  .contact-info-item span {
+    font-size: 14px; color: rgba(255,255,255,0.7);
+    line-height: 1.55;
+  }
+
+  .contact-form {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 36px;
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label {
+    display: block;
+    font-size: 12px; font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08);
+    color: var(--white);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: rgba(255,255,255,0.3);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.12);
+  }
+
+  .form-group select option { background: var(--navy); color: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .btn-form {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy);
+    font-size: 15px; font-weight: 700;
+    border: none; border-radius: 10px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.3px;
+    transition: all 0.2s;
+    margin-top: 6px;
+  }
+
+  .btn-form:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(200,150,30,0.4);
+  }
+
+  /* FOOTER */
+  footer {
+    background: #070f1e;
+    padding: 48px 5% 32px;
+  }
+
+  .footer-top {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 40px; flex-wrap: wrap;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 28px;
+  }
+
+  .footer-brand {
+    max-width: 300px;
+  }
+
+  .footer-brand .logo-name { color: var(--white); font-size: 20px; }
+  .footer-brand .logo-sub { color: var(--gold-light); }
+
+  .footer-tagline {
+    font-size: 14px; color: rgba(255,255,255,0.5);
+    line-height: 1.65; margin-top: 14px;
+  }
+
+  .footer-links { list-style: none; }
+  .footer-links h5 {
+    font-size: 11px; font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 1.8px; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .footer-links li { margin-bottom: 10px; }
+
+  .footer-links a {
+    text-decoration: none;
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+
+  .footer-copy { font-size: 13px; color: rgba(255,255,255,0.35); }
+
+  .footer-address {
+    font-size: 13px; color: rgba(255,255,255,0.4);
+    text-align: right; line-height: 1.5;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.2); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-visual { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .steps-row::before { display: none; }
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { flex-direction: column; }
+    .footer-address { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">A</div>
+    <div class="logo-text">
+      <span class="logo-name">Aradhya</span>
+      <span class="logo-sub">Coaching Centre</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#why-us">Why Us</a></li>
+    <li><a href="#admission">Admission</a></li>
+    <li><a href="#contact" class="nav-cta">Enroll Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-bg-dots"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Admissions Open 2025–26
+    </div>
+    <h1>Shape Your Child's <em>Bright</em> Future</h1>
+    <p>Quality coaching for Classes 1–12, competitive exams & foundation programmes. Expert faculty, proven results, and personalized attention — right in Shahberi, Greater Noida.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Enroll Today →</a>
+      <a href="#courses" class="btn-secondary">View Courses</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Students Coached</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">95%</div>
+        <div class="stat-label">Pass Rate</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Expert Faculty</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="card-header">
+        <div class="card-avatar">📚</div>
+        <div>
+          <div class="card-title">Our Programmes</div>
+          <div class="card-subtitle">All boards & standards</div>
+        </div>
+      </div>
+      <ul class="course-list">
+        <li class="course-item">
+          <span class="course-dot"></span>
+          <span class="course-name">Primary Foundation (1–5)</span>
+          <span class="course-badge">New</span>
+        </li>
+        <li class="course-item">
+          <span class="course-dot"></span>
+          <span class="course-name">Middle School (6–8)</span>
+          <span class="course-badge">Popular</span>
+        </li>
+        <li class="course-item">
+          <span class="course-dot"></span>
+          <span class="course-name">Board Prep (9–10)</span>
+          <span class="course-badge">★ Top</span>
+        </li>
+        <li class="course-item">
+          <span class="course-dot"></span>
+          <span class="course-name">Senior Secondary (11–12)</span>
+          <span class="course-badge">★ Top</span>
+        </li>
+        <li class="course-item">
+          <span class="course-dot"></span>
+          <span class="course-name">Competitive Exam Prep</span>
+          <span class="course-badge">Hot</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="text-center">
+    <span class="section-label">What We Offer</span>
+    <h2 class="section-title">Why Parents Trust Aradhya</h2>
+    <p class="section-desc">We go beyond rote learning — building understanding, confidence, and a lifelong love for education.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <div class="feature-title">Focused Batch Sizes</div>
+      <p class="feature-desc">Small groups of 10–15 students ensure every child receives personalized attention and no one is left behind.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">👨‍🏫</div>
+      <div class="feature-title">Experienced Faculty</div>
+      <p class="feature-desc">Our teachers are subject specialists with years of experience in CBSE, ICSE, and UP Board curricula.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <div class="feature-title">Regular Assessments</div>
+      <p class="feature-desc">Weekly tests, mock exams, and detailed performance reports keep parents informed at every step.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏆</div>
+      <div class="feature-title">Proven Track Record</div>
+      <p class="feature-desc">Hundreds of students have achieved distinction marks and secured top ranks in board and competitive exams.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📍</div>
+      <div class="feature-title">Convenient Location</div>
+      <p class="feature-desc">Located at Shri Shyama Apartment, Shahberi — easily accessible from all parts of Greater Noida.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💰</div>
+      <div class="feature-title">Affordable Fees</div>
+      <p class="feature-desc">Quality education shouldn't be expensive. We offer competitive fee structures with flexible payment options.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="courses-header">
+    <div>
+      <span class="section-label">Our Programmes</span>
+      <h2 class="section-title">Courses We Offer</h2>
+    </div>
+    <p class="section-desc" style="max-width:320px">From foundational learning to competitive exam prep — we cover it all.</p>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card">
+      <div class="course-header">
+        <div class="course-icon-wrap c1">🔡</div>
+        <div class="course-meta">
+          <div class="course-title">Primary Foundation</div>
+          <div class="course-grade">Classes 1 – 5</div>
+        </div>
+      </div>
+      <div class="course-body">
+        <p>Build a strong academic base through concept-focused learning and interactive methods that make school subjects enjoyable.</p>
+        <div class="subject-tags">
+          <span class="tag">Maths</span>
+          <span class="tag">English</span>
+          <span class="tag">Hindi</span>
+          <span class="tag">EVS</span>
+        </div>
+      </div>
+      <div class="course-footer">
+        <span class="course-info">6 days / week</span>
+        <a href="#contact" class="course-link">Enquire →</a>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-header">
+        <div class="course-icon-wrap c2">📐</div>
+        <div class="course-meta">
+          <div class="course-title">Middle School</div>
+          <div class="course-grade">Classes 6 – 8</div>
+        </div>
+      </div>
+      <div class="course-body">
+        <p>Strengthen fundamentals in core subjects while preparing students for the rigour of high school board examinations.</p>
+        <div class="subject-tags">
+          <span class="tag">Maths</span>
+          <span class="tag">Science</span>
+          <span class="tag">English</span>
+          <span class="tag">SST</span>
+        </div>
+      </div>
+      <div class="course-footer">
+        <span class="course-info">6 days / week</span>
+        <a href="#contact" class="course-link">Enquire →</a>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-header">
+        <div class="course-icon-wrap c3">🎓</div>
+        <div class="course-meta">
+          <div class="course-title">Board Preparation</div>
+          <div class="course-grade">Classes 9 – 10</div>
+        </div>
+      </div>
+      <div class="course-body">
+        <p>Focused CBSE / UP Board preparation with chapter-wise tests, previous year papers, and doubt-clearing sessions.</p>
+        <div class="subject-tags">
+          <span class="tag">Maths</span>
+          <span class="tag">Physics</span>
+          <span class="tag">Chemistry</span>
+          <span class="tag">Biology</span>
+        </div>
+      </div>
+      <div class="course-footer">
+        <span class="course-info">Daily batches</span>
+        <a href="#contact" class="course-link">Enquire →</a>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-header">
+        <div class="course-icon-wrap c4">🔬</div>
+        <div class="course-meta">
+          <div class="course-title">Senior Secondary</div>
+          <div class="course-grade">Classes 11 – 12 (Sci/Com)</div>
+        </div>
+      </div>
+      <div class="course-body">
+        <p>In-depth coverage of Science and Commerce streams with a focus on Board marks and entrance exam readiness.</p>
+        <div class="subject-tags">
+          <span class="tag">Physics</span>
+          <span class="tag">Chemistry</span>
+          <span class="tag">Maths</span>
+          <span class="tag">Accounts</span>
+        </div>
+      </div>
+      <div class="course-footer">
+        <span class="course-info">Morning & Evening</span>
+        <a href="#contact" class="course-link">Enquire →</a>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-header">
+        <div class="course-icon-wrap c5">🏅</div>
+        <div class="course-meta">
+          <div class="course-title">Competitive Exams</div>
+          <div class="course-grade">JEE / NEET / NTSE / Olympiad</div>
+        </div>
+      </div>
+      <div class="course-body">
+        <p>Targeted coaching for national-level competitive exams with problem-solving techniques and full-length mock tests.</p>
+        <div class="subject-tags">
+          <span class="tag">JEE Mains</span>
+          <span class="tag">NEET</span>
+          <span class="tag">NTSE</span>
+          <span class="tag">Olympiad</span>
+        </div>
+      </div>
+      <div class="course-footer">
+        <span class="course-info">Weekend batches</span>
+        <a href="#contact" class="course-link">Enquire →</a>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-header">
+        <div class="course-icon-wrap c6">📝</div>
+        <div class="course-meta">
+          <div class="course-title">Crash Courses</div>
+          <div class="course-grade">Exam Revision Batches</div>
+        </div>
+      </div>
+      <div class="course-body">
+        <p>Intensive short-term revision batches launched before board exams covering high-weightage topics and last-minute tips.</p>
+        <div class="subject-tags">
+          <span class="tag">All Subjects</span>
+          <span class="tag">Revision</span>
+          <span class="tag">Mock Tests</span>
+        </div>
+      </div>
+      <div class="course-footer">
+        <span class="course-info">Seasonal</span>
+        <a href="#contact" class="course-link">Enquire →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why-us">
+  <div class="why-grid">
+    <div>
+      <span class="section-label">Our Advantage</span>
+      <h2 class="section-title">The Aradhya Difference</h2>
+      <p class="section-desc">We believe every student has the potential to excel — they just need the right guidance, environment, and encouragement.</p>
+      <ul class="why-list" style="margin-top:32px">
+        <li class="why-item">
+          <span class="why-number">01</span>
+          <div class="why-content">
+            <h4>Concept-First Teaching</h4>
+            <p>We focus on deep understanding over memorisation, so students can tackle any question with confidence.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-number">02</span>
+          <div class="why-content">
+            <h4>Regular Parent Updates</h4>
+            <p>Monthly parent-teacher interactions and WhatsApp progress updates keep families always in the loop.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-number">03</span>
+          <div class="why-content">
+            <h4>Doubt-Clearing Sessions</h4>
+            <p>Dedicated weekly sessions where students can ask questions freely without any hesitation.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-number">04</span>
+          <div class="why-content">
+            <h4>Study Material Provided</h4>
+            <p>Comprehensive notes, worksheets, and practice papers prepared by our experienced faculty team.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="why-visual">
+      <div class="metric-box gold-box">
+        <div class="metric-value">95%</div>
+        <div class="metric-label">Board Exam Pass Rate</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-value">500+</div>
+        <div class="metric-label">Students Taught</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-value">10+</div>
+        <div class="metric-label">Expert Faculty</div>
+      </div>
+      <div class="metric-box gold-box">
+        <div class="metric-value">5★</div>
+        <div class="metric-label">Google Rating</div>
+      </div>
+      <div class="metric-box" style="grid-column: span 2;">
+        <div class="metric-value" style="font-size:26px">CBSE · ICSE · UP Board</div>
+        <div class="metric-label" style="margin-top:8px">All major boards covered under one roof</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="text-center">
+    <span class="section-label">Student Stories</span>
+    <h2 class="section-title">What Parents & Students Say</h2>
+    <p class="section-desc">Real experiences from families who chose Aradhya Coaching Centre for their children's growth.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">My son's Maths marks improved from 54 to 88 in just one semester. The teachers explain every concept so patiently and never let the students feel lost.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#e8f4fd">👩</div>
+        <div>
+          <div class="author-name">Priya Sharma</div>
+          <div class="author-info">Parent of Class 9 student</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Aradhya gave my daughter the confidence she was missing. The small batch size means she is never shy to ask doubts. Highly recommended to all Shahberi parents!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#fef3d0">👨</div>
+        <div>
+          <div class="author-name">Rakesh Verma</div>
+          <div class="author-info">Parent of Class 7 student</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">I joined for Class 12 boards and the crash course was a game-changer. The study material and mock tests were perfect. Scored 91% in boards!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#edf7ed">🧑</div>
+        <div>
+          <div class="author-name">Anjali Gupta</div>
+          <div class="author-info">Class 12 student, 91% Board Score</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSION -->
+<section class="admission" id="admission">
+  <div class="text-center">
+    <span class="section-label">How to Join</span>
+    <h2 class="section-title">Simple Admission Process</h2>
+    <p class="section-desc">Getting started at Aradhya is quick and easy — just four simple steps.</p>
+  </div>
+  <div class="steps-row">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Enquire</div>
+      <p class="step-desc">Call, WhatsApp, or fill our online form. We'll reach out within 24 hours.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">Counselling</div>
+      <p class="step-desc">Visit our centre for a free academic counselling session and centre tour.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">Assessment</div>
+      <p class="step-desc">A brief diagnostic test helps us place your child in the right batch.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-title">Enroll</div>
+      <p class="step-desc">Complete the admission form and fee payment — and start learning!</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div>
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Visit or Call Us Today</h2>
+      <ul class="contact-info-list">
+        <li class="contact-info-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <strong>Address</strong>
+            <span>UG 03, Shri Shyama Apartment 1,<br>Shahberi, Greater Noida,<br>Uttar Pradesh – 201318</span>
+          </div>
+        </li>
+        <li class="contact-info-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <strong>Phone / WhatsApp</strong>
+            <span>+91 XXXXX XXXXX<br>Available Mon–Sat, 8 AM – 8 PM</span>
+          </div>
+        </li>
+        <li class="contact-info-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <strong>Batch Timings</strong>
+            <span>Morning: 7:00 AM – 10:00 AM<br>Evening: 4:00 PM – 8:00 PM</span>
+          </div>
+        </li>
+        <li class="contact-info-item">
+          <div class="contact-icon">🗓️</div>
+          <div>
+            <strong>Working Days</strong>
+            <span>Monday to Saturday<br>(Sunday: Special doubt sessions)</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="contact-form">
+      <div class="form-title">Request a Free Counselling</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Parent Name</label>
+          <input type="text" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Student's Class</label>
+        <select>
+          <option value="">Select class</option>
+          <option>Class 1 – 5 (Primary)</option>
+          <option>Class 6 – 8 (Middle)</option>
+          <option>Class 9 – 10 (Board)</option>
+          <option>Class 11 – 12 (Senior)</option>
+          <option>Competitive Exams (JEE/NEET)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message / Query</label>
+        <textarea placeholder="Tell us about your child's needs or ask us anything…"></textarea>
+      </div>
+      <button class="btn-form" onclick="alert('Thank you! We will contact you within 24 hours. 🎓')">
+        Send Enquiry →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="logo-icon">A</div>
+        <div class="logo-text">
+          <span class="logo-name">Aradhya</span>
+          <span class="logo-sub">Coaching Centre</span>
+        </div>
+      </div>
+      <p class="footer-tagline">Empowering students in Shahberi with quality education, dedicated faculty, and a nurturing learning environment since our founding.</p>
+    </div>
+    <ul class="footer-links">
+      <h5>Programmes</h5>
+      <li><a href="#courses">Primary Foundation (1–5)</a></li>
+      <li><a href="#courses">Middle School (6–8)</a></li>
+      <li><a href="#courses">Board Prep (9–10)</a></li>
+      <li><a href="#courses">Senior Secondary (11–12)</a></li>
+      <li><a href="#courses">Competitive Exams</a></li>
+    </ul>
+    <ul class="footer-links">
+      <h5>Quick Links</h5>
+      <li><a href="#features">About Us</a></li>
+      <li><a href="#why-us">Why Aradhya</a></li>
+      <li><a href="#admission">Admission</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+      <li><a href="#testimonials">Student Reviews</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Aradhya Coaching Centre. All rights reserved.</p>
+    <p class="footer-address">UG 03, Shri Shyama Apartment 1, Shahberi, Greater Noida – 201318</p>
+  </div>
+</footer>
+
+</body>
+</html>
